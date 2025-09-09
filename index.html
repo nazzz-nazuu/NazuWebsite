@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Everything U Are - Hindia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0a0a0a;
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Video Background */
+        .video-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            opacity: 0.3;
+            filter: grayscale(100%) contrast(150%);
+        }
+
+        .pixel-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.02) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(255, 255, 255, 0.04) 0%, transparent 50%);
+            z-index: -1;
+            animation: bgMove 30s infinite linear;
+        }
+
+        @keyframes bgMove {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Container Utama */
+        .container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .song-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            letter-spacing: 3px;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+            color: #e0e0e0;
+            position: relative;
+        }
+
+        .song-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(to right, #666, #999);
+            border-radius: 2px;
+        }
+
+        .artist-name {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 400;
+            opacity: 0.8;
+            letter-spacing: 2px;
+            color: #cccccc;
+        }
+
+        /* Foto Album */
+        .album-cover {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 20px;
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.3);
+            animation: glowPulse 3s ease-in-out infinite;
+            animation-play-state: paused; /* default diam */
+        }
+
+        .album-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            animation: spin 6s linear infinite;
+            animation-play-state: paused;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes glowPulse {
+            0% {
+                box-shadow: 0 0 20px rgba(255, 255, 255, 0.2),
+                            0 0 40px rgba(255, 255, 255, 0.1);
+            }
+            50% {
+                box-shadow: 0 0 35px rgba(255, 255, 255, 0.4),
+                            0 0 60px rgba(255, 255, 255, 0.2);
+            }
+            100% {
+                box-shadow: 0 0 20px rgba(255, 255, 255, 0.2),
+                            0 0 40px rgba(255, 255, 255, 0.1);
+            }
+        }
+
+        /* Dekorasi Bintang */
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.3; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Kontainer Lirik */
+        .lyrics-container {
+            width: 100%;
+            max-width: 900px;
+            height: 450px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            background: linear-gradient(to bottom, rgba(20, 20, 20, 0.8), rgba(15, 15, 15, 0.9));
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Baris Lirik */
+        .lyric-line {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 85%;
+            text-align: center;
+            font-size: 1.6rem;
+            font-weight: 400;
+            line-height: 1.9;
+            transition: all 0.6s ease;
+            opacity: 0;
+            top: 50%;
+            color: #f0f0f0;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+
+        .lyric-line.active {
+            opacity: 1;
+            top: 42%;
+            animation: pulse 2.5s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { transform: translateX(-50%) scale(1); }
+            to { transform: translateX(-50%) scale(1.08); }
+        }
+
+        /* Kontrol Audio */
+        .controls {
+            margin-top: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .play-btn {
+            background: linear-gradient(to right, #222, #333);
+            border: none;
+            border-radius: 50%;
+            width: 70px;
+            height: 70px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+        }
+
+        .progress-bar {
+            width: 350px;
+            height: 6px;
+            background: linear-gradient(to right, #333, #444);
+            border-radius: 3px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(to right, #666, #999);
+            width: 0%;
+            transition: width 0.1s linear;
+            border-radius: 3px;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            opacity: 0.6;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .song-title { font-size: 2.5rem; }
+            .artist-name { font-size: 1.4rem; }
+            .lyrics-container { height: 350px; }
+            .lyric-line { font-size: 1.3rem; }
+            .progress-bar { width: 250px; }
+        }
+
+        @media (max-width: 480px) {
+            .song-title { font-size: 2rem; }
+            .lyrics-container { height: 280px; }
+            .lyric-line { font-size: 1.1rem; }
+            .progress-bar { width: 200px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Video Background -->
+    <div class="video-bg">
+        <video autoplay muted loop playsinline>
+            <source src="night-sky-pixel.mp4" type="video/mp4">
+        </video>
+    </div>
+    <div class="pixel-overlay"></div>
+
+    <!-- Dekorasi -->
+    <div class="stars" id="stars"></div>
+    <div class="decorative-lines" id="lines"></div>
+
+    <div class="container">
+        <div class="header">
+            <h1 class="song-title">Everything U Are</h1>
+            <p class="artist-name">Hindia</p>
+        </div>
+
+        <!-- Foto Album -->
+        <div class="album-cover">
+            <img src="mp3/WhatsApp Image 2025-09-09 at 23.20.24_5ef81236.jpg" alt="Album Cover" id="albumImage">
+        </div>
+
+        <!-- Lirik -->
+        <div class="lyrics-container" id="lyricsContainer"></div>
+
+        <!-- Kontrol -->
+        <div class="controls">
+            <button class="play-btn" id="playBtn">
+                <i class="fas fa-play" id="playIcon"></i>
+            </button>
+            <div class="progress-bar">
+                <div class="progress" id="progressBar"></div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Dibuat oleh Nazu | Tonton video asli di TikTok @fall_3478</p>
+        </div>
+    </div>
+
+    <script>
+        // Data lirik
+        const lyrics = [
+            { time: 0, text: "kita hampir mati" },
+            { time: 3, text: "dan kau selamatkan aku" },
+            { time: 6, text: "dan ku menyelamatkanmu" },
+            { time: 9, text: "dan sekarang aku tahu" },
+            { time: 12, text: "cerita kita tak jauh berbeda" },
+            { time: 19, text: "got beat down by the world" },
+            { time: 23, text: "sometimes i wanna fold" },
+            { time: 25, text: "namun suratmu kan kuceritakan" },
+            { time: 27, text: "ke anak-anakku nanti" },
+            { time: 29, text: "bahwa aku pernah dicintai" },
+            { time: 33, text: "with everything you are" }
+        ];
+
+        let currentLine = 0;
+        let isPlaying = false;
+
+        const lyricsContainer = document.getElementById('lyricsContainer');
+        const playBtn = document.getElementById('playBtn');
+        const playIcon = document.getElementById('playIcon');
+        const progressBar = document.getElementById('progressBar');
+        const albumImage = document.getElementById('albumImage');
+        const albumCover = document.querySelector('.album-cover');
+
+        // Audio element
+        const audioElement = document.createElement('audio');
+        audioElement.id = 'songAudio';
+        audioElement.preload = 'auto';
+        audioElement.innerHTML = `
+            <source src="mp3/WhatsApp Video 2025-09-09 at 22.22.03_d591932b.mp3" type="audio/mp3">
+            Your browser does not support the audio element.
+        `;
+        document.body.appendChild(audioElement);
+
+        // Tampilkan lirik
+        function displayLyrics() {
+            lyrics.forEach((line, index) => {
+                const lyricElement = document.createElement('div');
+                lyricElement.className = 'lyric-line';
+                lyricElement.textContent = line.text;
+                lyricElement.id = `line-${index}`;
+                lyricsContainer.appendChild(lyricElement);
+            });
+        }
+
+        // Update lirik aktif
+        function updateActiveLyric(currentTime) {
+            if (currentTime >= lyrics[lyrics.length - 1].time) {
+                document.getElementById(`line-${currentLine}`)?.classList.remove('active');
+                document.getElementById(`line-${lyrics.length - 1}`).classList.add('active');
+                currentLine = lyrics.length - 1;
+                return;
+            }
+            for (let i = 0; i < lyrics.length - 1; i++) {
+                if (currentTime >= lyrics[i].time && currentTime < lyrics[i + 1].time) {
+                    if (currentLine !== i) {
+                        document.getElementById(`line-${currentLine}`)?.classList.remove('active');
+                        document.getElementById(`line-${i}`).classList.add('active');
+                        currentLine = i;
+                    }
+                    break;
+                }
+            }
+        }
+
+        // Update progress bar
+        function updateProgressBar() {
+            if (!audioElement.duration) return;
+            const percentage = (audioElement.currentTime / audioElement.duration) * 100;
+            progressBar.style.width = `${percentage}%`;
+        }
+
+        // Play / Pause
+        function togglePlay() {
+            if (isPlaying) {
+                audioElement.pause();
+            } else {
+                audioElement.play();
+            }
+        }
+
+        // Audio events
+        audioElement.addEventListener('play', () => {
+            isPlaying = true;
+            playIcon.classList.replace('fa-play', 'fa-pause');
+            albumImage.style.animationPlayState = 'running';
+            albumCover.style.animationPlayState = 'running';
+        });
+
+        audioElement.addEventListener('pause', () => {
+            isPlaying = false;
+            playIcon.classList.replace('fa-pause', 'fa-play');
+            albumImage.style.animationPlayState = 'paused';
+            albumCover.style.animationPlayState = 'paused';
+        });
+
+        audioElement.addEventListener('timeupdate', () => {
+            updateActiveLyric(audioElement.currentTime);
+            updateProgressBar();
+        });
+
+        audioElement.addEventListener('ended', () => {
+            isPlaying = false;
+            playIcon.classList.replace('fa-pause', 'fa-play');
+            progressBar.style.width = '0%';
+            document.querySelectorAll('.lyric-line').forEach(line => line.classList.remove('active'));
+            currentLine = 0;
+            albumImage.style.animationPlayState = 'paused';
+            albumCover.style.animationPlayState = 'paused';
+        });
+
+        // Tombol play
+        playBtn.addEventListener('click', togglePlay);
+
+        // Inisialisasi
+        displayLyrics();
+
+        // Dekorasi bintang
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const starCount = 100;
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                const size = Math.random() * 3 + 1;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                star.style.animationDelay = Math.random() * 5 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Dekorasi garis
+        function createDecorativeLines() {
+            const linesContainer = document.getElementById('lines');
+            const lineCount = 5;
+            for (let i = 0; i < lineCount; i++) {
+                const line = document.createElement('div');
+                line.className = 'line';
+                line.style.top = (i * 20) + '%';
+                line.style.animationDuration = (Math.random() * 10 + 5) + 's';
+                linesContainer.appendChild(line);
+            }
+        }
+
+        createStars();
+        createDecorativeLines();
+    </script>
+</body>
+</html>
